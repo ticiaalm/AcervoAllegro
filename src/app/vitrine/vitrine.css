@@ -1,0 +1,44 @@
+.card-img-top {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.btn-comprar {
+    width: 50%;
+}
+
+.btn-imagem {
+    background-color: white;
+    width: 100%;
+}
+
+.btn-imagem:hover,
+.btn-imagem:active,
+.btn-imagem:focus {
+    background-color: white;
+}
+
+@media (max-width: 767px) {
+    .card-img-top {
+        height: 230px;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .btn-comprar {
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+        overflow-wrap: anywhere;
+    }
+}

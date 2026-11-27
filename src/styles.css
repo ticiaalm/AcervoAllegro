@@ -37,3 +37,17 @@ body {
 html * {
   font-family: "Georgia", "Courier New", monospace;
 }
+
+@media (max-width: 767px) {
+    header {
+        margin-bottom: 15px;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+}

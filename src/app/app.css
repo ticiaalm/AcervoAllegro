@@ -18,3 +18,78 @@
 #menu {
     max-width: 690px;
 }
+
+#navegacao {
+    width: 75%;
+}
+
+.area-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    gap: 40px;
+}
+
+.usuario-nav {
+    flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+    header {
+        flex-direction: column;
+        justify-content: center !important;
+        padding: 20px !important;
+        border-radius: 8px;
+    }
+
+    #logotipo {
+        width: 220px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .area-pesquisa {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #menu {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #menu input {
+        border-radius: 8px;
+        min-width: 0;
+    }
+
+    #menu button {
+        margin-left: 8px;
+        border-radius: 8px;
+    }
+
+    .usuario-nav {
+        position: static;
+        padding: 5px 8px;
+    }
+
+    #usuario {
+        width: 28px;
+        height: 28px;
+    }
+
+    #navegacao {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #navegacao .btn {
+        border-radius: 8px;
+        padding: 12px 5px;
+        margin-left: 0;
+        flex: 1;
+    }
+}

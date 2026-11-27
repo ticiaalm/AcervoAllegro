@@ -1,0 +1,23 @@
+.area-login {
+    border-right: 1px solid #e0e0e0;
+}
+
+.area-cadastro {
+    padding: 24px;
+}
+
+@media (max-width: 767px) {
+    .area-login {
+        border-right: none;
+    }
+
+    .area-cadastro {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .area-cadastro h3 {
+        font-size: 1.4rem;
+    }
+}
