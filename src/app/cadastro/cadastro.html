@@ -1,6 +1,9 @@
 <div class="container py-4">
 
     <h1 class="mb-4">Cadastro</h1>
+        <div class="alert alert-danger" *ngIf="mensagem">
+            {{ mensagem }}
+        </div>
     <form #formCadastro="ngForm" (ngSubmit)="cadastrar()">
         <div class="mb-3">
             <label for="nome" class="form-label">
@@ -33,7 +36,7 @@
                 <input type="password" id="senha" name="senha" placeholder="Digite sua senha" class="form-control"
                     [(ngModel)]="cliente.senha" required #senha="ngModel">
                 <div class="text-danger mt-1" *ngIf="senha.invalid && senha.touched">
-                    Digite uma senha.
+                    A senha deve ter pelo menos 8 caracteres.
                 </div>
             </div>
 
@@ -73,8 +76,8 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary" [disabled]="formCadastro.invalid">
-            Cadastrar
+        <button type="submit" class="btn btn-primary" [disabled]="formCadastro.invalid || carregando">
+            {{ carregando ? 'Cadastrando...' : 'Cadastrar' }}
         </button>
     </form>
 </div>
