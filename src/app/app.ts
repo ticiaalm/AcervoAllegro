@@ -18,8 +18,6 @@ export class App {
       queryParams: {
         busca: termo
       }
-    }).then(() => {
-      window.location.reload();
     });
   }
 }
