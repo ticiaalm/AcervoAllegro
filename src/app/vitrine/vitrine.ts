@@ -1,11 +1,12 @@
-import { Component, ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
-import { Produto } from '../model/produto';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ItemCesta } from '../model/item-cesta';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ProdutoService } from '../services/produto';
-import { switchMap, catchError, of } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { switchMap, catchError, of } from 'rxjs';
+
+import { Produto } from '../model/produto';
+import { ProdutoService } from '../services/produto';
+import { CestaService } from '../services/cesta';
 
 @Component({
     imports: [CommonModule],
@@ -15,58 +16,63 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class Vitrine {
 
+    lista: Produto[] = [];
     listaExibida: Produto[] = [];
 
-    buscaRealizada: boolean = false;
     termoBusca: string = '';
+    buscaRealizada: boolean = false;
 
-    carregando: boolean = false;
     mensagem: string = '';
-
-    private destroyRef = inject(DestroyRef);
+    carregando: boolean = true;
+    adicionando: boolean = false;
 
     constructor(
         private route: ActivatedRoute,
         private router: Router,
         private produtoService: ProdutoService,
-        private cdr: ChangeDetectorRef
-    ) {}
-
-    ngOnInit(): void {
+        private cdr: ChangeDetectorRef,
+        private cestaService: CestaService
+    ) {
 
         this.route.queryParams.pipe(
 
             switchMap(params => {
 
-                const busca = (params['busca'] || '').trim();
-
                 this.carregando = true;
                 this.mensagem = '';
-                this.listaExibida = [];
 
-                this.buscaRealizada = busca !== '';
-                this.termoBusca = busca;
+                this.termoBusca = (params['busca'] || '').trim();
+
+                this.buscaRealizada = this.termoBusca !== '';
 
                 const requisicao = this.buscaRealizada
-                    ? this.produtoService.pesquisar(busca)
+                    ? this.produtoService.pesquisar(this.termoBusca)
                     : this.produtoService.listar();
 
                 return requisicao.pipe(
+
                     catchError(erro => {
-                        console.error(erro);
-                        this.mensagem = 'Não foi possível carregar os produtos.';
+
+                        this.mensagem =
+                            erro.error?.mensagem ||
+                            'Não foi possível carregar os produtos.';
+
                         return of([]);
+
                     })
+
                 );
 
             }),
 
-            takeUntilDestroyed(this.destroyRef)
+            takeUntilDestroyed()
 
         ).subscribe(produtos => {
 
+            this.lista = produtos;
             this.listaExibida = produtos;
             this.carregando = false;
+
             this.cdr.markForCheck();
 
         });
@@ -84,35 +90,47 @@ export class Vitrine {
 
     adicionarCesta(obj: Produto): void {
 
-        let json = localStorage.getItem("cesta");
-        let cesta: ItemCesta[] = [];
-
-        if (json != null && json != undefined) {
-            cesta = JSON.parse(json);
+        if (this.adicionando || obj.estoque <= 0) {
+            return;
         }
 
-        let item = cesta.find(i => i.produto.codigo === obj.codigo);
+        this.adicionando = true;
 
-        if (item != undefined) {
+        this.cestaService.adicionar(obj.codigo, 1).subscribe({
 
-            item.quantidade++;
+            next: () => {
 
-            let valorUnitario = obj.valorPromo > 0
-                ? obj.valorPromo
-                : obj.valor;
+                this.adicionando = false;
+                this.cdr.markForCheck();
 
-            item.valorTotal = item.quantidade * valorUnitario;
+                this.router.navigate(['/cesta']);
 
-        } else {
+            },
 
-            item = new ItemCesta(obj);
-            cesta.push(item);
+            error: (erro) => {
 
-        }
+                this.adicionando = false;
+                this.cdr.markForCheck();
 
-        localStorage.setItem("cesta", JSON.stringify(cesta));
+                if (erro.status === 401) {
 
-        this.router.navigate(['/cesta']);
+                    alert('Faça login para adicionar produtos à cesta.');
+
+                    this.router.navigate(['/login']);
+
+                } else {
+
+                    alert(
+                        erro.error?.mensagem ||
+                        'Não foi possível adicionar o produto.'
+                    );
+
+                }
+
+            }
+
+        });
 
     }
+
 }

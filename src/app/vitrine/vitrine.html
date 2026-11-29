@@ -1,34 +1,78 @@
+<div *ngIf="carregando" class="text-center mt-3">
+    Carregando produtos...
+</div>
+
+<div *ngIf="mensagem" class="alert alert-danger mt-3">
+    {{ mensagem }}
+</div>
+
 <div *ngIf="buscaRealizada" class="mt-3 mb-3">
     <h3>Pesquisa por: {{ termoBusca }}</h3>
 </div>
 
-<div *ngIf="buscaRealizada && listaExibida.length === 0" class="alert alert-warning mt-3">
+<div *ngIf="buscaRealizada && !carregando && !mensagem
+            && listaExibida.length === 0"
+     class="alert alert-warning mt-3">
+
     Produto não encontrado no catálogo.
+
 </div>
 
-<div class="row g-3">
-    <div class="col-12 col-sm-6 col-lg-4" *ngFor="let obj of listaExibida">
+<div class="row g-3" *ngIf="!carregando">
+
+    <div class="col-12 col-sm-6 col-lg-4"
+         *ngFor="let obj of listaExibida">
+
         <div class="card h-100">
-            <button type="button" class="btn p-0 border-0 btn-imagem"(click)="mostrarDetalhe(obj)">
-                <img src="{{obj.codigo}}.jpg" class="card-img-top" alt="{{obj.nome}}">
+
+            <button type="button"
+                    class="btn p-0 border-0 btn-imagem"
+                    (click)="mostrarDetalhe(obj)">
+
+                <img src="{{obj.codigo}}.jpg"
+                     class="card-img-top"
+                     alt="{{obj.nome}}">
+
             </button>
 
             <div class="card-body">
+
                 <h4 class="card-title">
                     {{obj.nome}}
                 </h4>
+
                 <div class="card-text" *ngIf="obj.valorPromo > 0">
-                    de: R$ {{obj.valor}}<br>
-                    por: R$ {{obj.valorPromo}}<br>
+
+                    de: R$ {{obj.valor | number:'1.2-2'}}<br>
+                    por: R$ {{obj.valorPromo | number:'1.2-2'}}<br>
+
                 </div>
+
                 <div class="card-text" *ngIf="obj.valorPromo == 0">
-                    por: R$ {{obj.valor}}<br>
+
+                    por: R$ {{obj.valor | number:'1.2-2'}}<br>
+
                 </div>
+
                 <br>
-                <button class="btn btn-success btn-comprar" *ngIf="obj.estoque > 0" (click)="adicionarCesta(obj)">
+
+                <button class="btn btn-success btn-comprar"
+                        *ngIf="obj.estoque > 0"
+                        (click)="adicionarCesta(obj)"
+                        [disabled]="adicionando">
+
                     Comprar
+
                 </button>
+
+                <p *ngIf="obj.estoque <= 0" class="text-danger">
+                    Produto indisponível
+                </p>
+
             </div>
+
         </div>
+
     </div>
+
 </div>

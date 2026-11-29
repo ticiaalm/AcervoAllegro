@@ -1,0 +1,11 @@
+package com.acervoallegro.backend.dto;
+
+import jakarta.validation.constraints.*;
+
+public record AtualizarQuantidadeRequest(
+
+    @NotNull
+    @Min(value = 1, message = "A quantidade mínima é 1.")
+    Integer quantidade
+
+) {}
