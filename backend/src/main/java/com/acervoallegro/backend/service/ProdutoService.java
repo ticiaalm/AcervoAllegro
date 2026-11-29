@@ -5,6 +5,7 @@ import com.acervoallegro.backend.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Sort;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -19,7 +20,7 @@ public class ProdutoService {
     }
 
     public List<Produto> listar() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "codigo"));
     }
 
     public Produto buscarPorCodigo(Long codigo) {

@@ -31,6 +31,32 @@
     color: white;
 }
 
+.compra-sucesso {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #bb9457;
+    border-radius: 12px;
+}
+
+.icone-sucesso {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #e8f5e9;
+    color: #388e3c;
+    font-size: 40px;
+}
+
+.compra-sucesso h3 {
+    color: #432818;
+    margin-bottom: 20px;
+}
+
 @media (max-width: 767px) {
     .img-produto {
         width: 100%;
@@ -52,5 +78,14 @@
     .botoes-cesta .btn {
         font-size: 14px;
         padding: 10px 5px;
+    }
+
+    .compra-sucesso {
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    .compra-sucesso h3 {
+        font-size: 1.4rem;
     }
 }

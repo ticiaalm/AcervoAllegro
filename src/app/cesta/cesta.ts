@@ -1,24 +1,11 @@
-import {
-    Component,
-    Inject,
-    PLATFORM_ID,
-    ChangeDetectorRef
-} from '@angular/core';
-
-import {
-    CommonModule,
-    isPlatformBrowser
-} from '@angular/common';
-
+import { Component, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-
 import { ItemCesta } from '../model/item-cesta';
-
-import {
-    CestaService,
-    CestaResponse
-} from '../services/cesta';
+import { Pedido } from '../model/pedido';
+import { CestaService, CestaResponse } from '../services/cesta';
+import { PedidoService } from '../services/pedido';
 
 @Component({
     imports: [CommonModule],
@@ -34,12 +21,16 @@ export class Cesta {
     carregando: boolean = true;
     mensagem: string = '';
 
+    finalizando: boolean = false;
+    pedidoFinalizado: Pedido | null = null;
+
     constructor(
         @Inject(PLATFORM_ID) private platformId: Object,
         private cestaService: CestaService,
+        private pedidoService: PedidoService,
         private router: Router,
         private cdr: ChangeDetectorRef
-    ) {}
+    ) { }
 
     ngOnInit(): void {
 
@@ -50,12 +41,18 @@ export class Cesta {
 
     carregarCesta(): void {
 
-        this.executar(this.cestaService.listar());
+        this.executar(
+            this.cestaService.listar()
+        );
     }
 
     aumentarQuantidade(item: ItemCesta): void {
 
-        if (this.carregando) {
+        if (
+            this.carregando ||
+            this.finalizando ||
+            item.quantidade >= item.produto.estoque
+        ) {
             return;
         }
 
@@ -69,7 +66,11 @@ export class Cesta {
 
     diminuirQuantidade(item: ItemCesta): void {
 
-        if (this.carregando || item.quantidade <= 1) {
+        if (
+            this.carregando ||
+            this.finalizando ||
+            item.quantidade <= 1
+        ) {
             return;
         }
 
@@ -83,7 +84,7 @@ export class Cesta {
 
     removerItem(item: ItemCesta): void {
 
-        if (this.carregando) {
+        if (this.carregando || this.finalizando) {
             return;
         }
 
@@ -94,17 +95,76 @@ export class Cesta {
 
     limparCesta(): void {
 
-        if (this.carregando) {
+        if (this.carregando || this.finalizando) {
             return;
         }
 
-        if (!confirm("Deseja limpar toda a cesta?")) {
+        if (!confirm('Deseja limpar toda a cesta?')) {
             return;
         }
 
         this.executar(
             this.cestaService.limpar()
         );
+    }
+
+    finalizarCompra(): void {
+
+        if (this.finalizando || this.carregando) {
+            return;
+        }
+
+        if (this.lista.length === 0) {
+
+            this.mensagem = 'A cesta está vazia.';
+            return;
+        }
+
+        if (!confirm('Deseja finalizar esta compra?')) {
+            return;
+        }
+
+        this.finalizando = true;
+        this.mensagem = '';
+
+        this.pedidoService.finalizarCompra().subscribe({
+
+            next: (pedido) => {
+
+                this.pedidoFinalizado = pedido;
+
+                this.lista = [];
+                this.total = 0;
+
+                this.finalizando = false;
+
+                this.cdr.markForCheck();
+            },
+
+            error: (erro) => {
+
+                this.finalizando = false;
+
+                if (erro.status === 401) {
+
+                    this.router.navigate(['/login']);
+
+                } else {
+
+                    this.mensagem =
+                        erro.error?.mensagem ||
+                        'Não foi possível finalizar a compra.';
+                }
+
+                this.cdr.markForCheck();
+            }
+
+        });
+    }
+
+    continuarComprando(): void {
+
+        this.router.navigate(['/vitrine']);
     }
 
     private executar(
@@ -141,7 +201,7 @@ export class Cesta {
 
                     this.mensagem =
                         erro.error?.mensagem ||
-                        "Não foi possível atualizar a cesta.";
+                        'Não foi possível atualizar a cesta.';
                 }
 
                 this.cdr.markForCheck();
