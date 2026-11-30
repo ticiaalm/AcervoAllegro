@@ -1,40 +1,21 @@
-<header class="d-flex align-items-center gap-3 gap-md-5 p-3">
-
-    <img src="logotipo.png" id="logotipo">
-
+<header class="cabecalho">
+    <img src="logotipo.png" id="logotipo" alt="Acervo Allegro">
     <div class="area-central">
-
         <div class="area-pesquisa">
-
             <div class="input-group" id="menu">
-                <input type="text"
-                       class="form-control"
-                       placeholder="Pesquisar..."
-                       [(ngModel)]="termoBusca">
-
-                <button class="btn btn-outline-secondary"
-                        type="button"
-                        (click)="buscarProduto()">
+                <input type="text" class="form-control" placeholder="Pesquisar..." [(ngModel)]="termoBusca">
+                <button class="btn btn-outline-secondary" type="button" (click)="buscarProduto()">
                     Buscar
                 </button>
             </div>
-
-            <nav class="btn usuario-nav">
-                <a routerLink="/cadastro">
-                    <img src="/usuario.png"
-                         id="usuario"
-                         alt="cadastro">
-                </a>
-            </nav>
-
+            <a routerLink="/cadastro" class="btn btn-usuario">
+                <img src="/usuario.png" id="usuario" alt="Cadastro">
+            </a>
         </div>
-
         <div *ngIf="cliente" class="saudacao">
             Olá, {{ cliente.nome }}!
         </div>
-
     </div>
-
 </header>
 
 <nav id="navegacao" class="btn-group mx-auto d-flex justify-content-center mb-4">
@@ -44,8 +25,7 @@
     <a *ngIf="!cliente" routerLink="/login" class="btn btn-outline-light">
         Entrar
     </a>
-
-    <button *ngIf="cliente" type="button" class="btn btn-outline-light"(click)="sair()">
+    <button *ngIf="cliente" type="button" class="btn btn-outline-light" (click)="sair()">
         Sair
     </button>
     <a routerLink="/vitrine" class="btn btn-outline-light">

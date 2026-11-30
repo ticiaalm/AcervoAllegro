@@ -1,1 +1,95 @@
-<p>redefinir-senha works!</p>
+<div class="container mt-5 mb-5">
+
+    <div class="area-recuperacao">
+
+        <h2>Redefinir senha</h2>
+
+        <div *ngIf="mensagem" class="alert alert-success">
+            {{mensagem}}
+        </div>
+
+        <div *ngIf="erro" class="alert alert-danger">
+            {{erro}}
+        </div>
+
+        <form *ngIf="!concluido && token"
+              #formSenha="ngForm"
+              (ngSubmit)="redefinirSenha()">
+
+            <p>
+                Crie uma nova senha com pelo menos 8 caracteres.
+            </p>
+
+            <div class="mb-3">
+
+                <label for="novaSenha" class="form-label">
+                    Nova senha
+                </label>
+
+                <input type="password"
+                       id="novaSenha"
+                       name="novaSenha"
+                       class="form-control"
+                       placeholder="Digite a nova senha"
+                       [(ngModel)]="novaSenha"
+                       autocomplete="new-password"
+                       required
+                       minlength="8">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="confirmarSenha" class="form-label">
+                    Confirmar nova senha
+                </label>
+
+                <input type="password"
+                       id="confirmarSenha"
+                       name="confirmarSenha"
+                       class="form-control"
+                       placeholder="Confirme a nova senha"
+                       [(ngModel)]="confirmarSenha"
+                       autocomplete="new-password"
+                       required>
+
+                <div class="text-danger mt-1"
+                     *ngIf="confirmarSenha &&
+                     novaSenha !== confirmarSenha">
+
+                    As senhas não coincidem.
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn w-100"
+                    [disabled]="formSenha.invalid ||
+                    carregando ||
+                    novaSenha !== confirmarSenha">
+
+                {{carregando ? 'Salvando...' : 'Redefinir senha'}}
+
+            </button>
+
+        </form>
+
+        <a *ngIf="!concluido"
+           routerLink="/esqueci-senha"
+           class="d-block mt-3 text-center">
+
+            Solicitar nova recuperação
+
+        </a>
+
+        <a routerLink="/login"
+           class="d-block mt-3 text-center">
+
+            Voltar para o login
+
+        </a>
+
+    </div>
+
+</div>

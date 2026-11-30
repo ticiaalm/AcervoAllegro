@@ -4,7 +4,7 @@ import jakarta.validation.constraints.*;
 
 public record RedefinirSenhaRequest(
 
-    @NotBlank(message = "Token de recuperação inválido.")
+    @NotBlank(message = "Token inválido.")
     @Size(max = 128)
     String token,
 

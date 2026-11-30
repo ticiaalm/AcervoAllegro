@@ -5,6 +5,7 @@ import { EsqueciSenha } from './esqueci-senha/esqueci-senha';
 import { Vitrine } from './vitrine/vitrine';
 import { Cesta } from './cesta/cesta';
 import { Detalhe } from './detalhe/detalhe';
+import { RedefinirSenha } from './redefinir-senha/redefinir-senha';
 
 export const routes: Routes = [
     {
@@ -35,5 +36,10 @@ export const routes: Routes = [
     {
         path: 'detalhe',
         component: Detalhe
-    }
+    },
+
+    {
+    path: 'redefinir-senha',
+    component: RedefinirSenha
+},
 ];

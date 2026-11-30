@@ -1,12 +1,58 @@
+.cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+#logotipo {
+    grid-column: 1;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    justify-self: center;
+}
+
+.area-central {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 14px;
+}
+
+.area-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+}
+
+#menu {
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+#menu input {
+    min-width: 0;
+}
+
 .btn-usuario {
-    width: 58px;
-    height: 58px;
+    width: 48px;
+    height: 43px;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: #fff0cc;
     border-radius: 12px;
+    flex-shrink: 0;
 }
 
 #usuario {
@@ -15,62 +61,55 @@
     object-fit: contain;
 }
 
-#menu {
-    max-width: 690px;
+.saudacao {
+    text-align: center;
+    color: #432818;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+    background-color: #e6d2a2;
+    padding: 5px 14px;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 #navegacao {
     width: 75%;
 }
 
-.area-pesquisa {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1;
-    min-width: 0;
-    gap: 40px;
-}
+@media (min-width: 768px) {
 
-.usuario-nav {
-    flex-shrink: 0;
-}
+    .area-pesquisa {
+        width: calc(100% + 100px);
+        align-self: flex-start;
+    }
 
-.area-central {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    gap: 12px;
-}
-
-header {
-    position: relative;
-}
-
-.saudacao {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    text-align: center;
-    color: #432818;
-    font-size: 18px;
-    font-weight: 500;
+    #menu {
+        flex: 1 1 0;
+        max-width: none;
+        min-width: 0;
+    }
 }
 
 @media (max-width: 767px) {
-    header {
+    .cabecalho {
+        display: flex;
         flex-direction: column;
-        justify-content: center !important;
-        padding: 20px !important;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
         border-radius: 8px;
     }
 
     #logotipo {
         width: 220px;
-        max-width: 100%;
         height: auto;
+    }
+
+    .area-central {
+        width: 100%;
     }
 
     .area-pesquisa {
@@ -78,52 +117,17 @@ header {
         gap: 8px;
     }
 
-    #menu {
-        flex: 1;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    #menu input {
-        border-radius: 8px;
-        min-width: 0;
-    }
-
     #menu button {
         margin-left: 8px;
         border-radius: 8px;
     }
 
-    .usuario-nav {
-        position: static;
-        padding: 5px 8px;
+    .btn-usuario {
+        flex-shrink: 0;
     }
 
-    #usuario {
-        width: 28px;
-        height: 28px;
-    }
-
-    #navegacao {
-        width: 100%;
-        gap: 8px;
-    }
-
-    #navegacao .btn {
-        border-radius: 8px;
-        padding: 12px 5px;
-        margin-left: 0;
-        flex: 1;
-    }
-
-     .area-central {
-        width: 100%;
-    }
-
-     .saudacao {
-        position: static;
-        transform: none;
-        font-size: 16px;
-        width: 100%;
+    .saudacao {
+        font-size: 18px;
+        padding: 6px 12px;
     }
 }

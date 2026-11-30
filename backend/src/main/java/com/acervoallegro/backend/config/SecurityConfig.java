@@ -48,8 +48,7 @@ public class SecurityConfig {
             ClienteDetailsService detailsService,
             PasswordEncoder passwordEncoder) {
 
-        DaoAuthenticationProvider provider =
-            new DaoAuthenticationProvider(detailsService);
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(detailsService);
 
         provider.setPasswordEncoder(passwordEncoder);
 
@@ -73,58 +72,52 @@ public class SecurityConfig {
             CsrfTokenRepository csrfRepository) throws Exception {
 
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-            .csrf(csrf -> csrf
-                .csrfTokenRepository(csrfRepository)
-                .ignoringRequestMatchers("/clientes")
-            )
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(csrfRepository)
+                        .ignoringRequestMatchers("/clientes"))
 
-            .securityContext(context -> context
-                .securityContextRepository(contextRepository)
-            )
+                .securityContext(context -> context
+                        .securityContextRepository(contextRepository))
 
-            .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/produtos",
-                    "/produtos/**"
-                ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/produtos",
+                                "/produtos/**")
+                        .permitAll()
 
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/clientes",
-                    "/auth/login"
-                ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/clientes",
+                                "/auth/login",
+                                "/auth/esqueci-senha",
+                                "/auth/redefinir-senha")
+                        .permitAll()
 
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/auth/csrf"
-                ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/auth/csrf")
+                        .permitAll()
 
-                .requestMatchers("/error").permitAll()
+                        .requestMatchers("/error").permitAll()
 
-                .anyRequest().authenticated()
-            )
+                        .anyRequest().authenticated())
 
-            .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
-                )
-            )
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 
-            .logout(logout -> logout
-                .logoutUrl("/auth/logout")
-                .invalidateHttpSession(true)
-                .clearAuthentication(true)
-                .deleteCookies("JSESSIONID")
-                .logoutSuccessHandler(
-                    new HttpStatusReturningLogoutSuccessHandler(
-                        HttpStatus.NO_CONTENT
-                    )
-                )
-            );
+                .logout(logout -> logout
+                        .logoutUrl("/auth/logout")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
+                        .logoutSuccessHandler(
+                                new HttpStatusReturningLogoutSuccessHandler(
+                                        HttpStatus.NO_CONTENT)));
 
         return http.build();
     }
@@ -135,21 +128,17 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(
-            List.of("http://localhost:4200")
-        );
+                List.of("http://localhost:4200"));
 
         config.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
+                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
         config.setAllowedHeaders(
-            List.of("Content-Type", "X-CSRF-TOKEN")
-        );
+                List.of("Content-Type", "X-CSRF-TOKEN"));
 
         config.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source =
-            new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
 
